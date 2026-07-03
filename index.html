@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Slide Perpisahan — Stasiun Kenangan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Karla:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --midnight:#232C55;
+    --dusk:#6B4E71;
+    --ember:#FF7A59;
+    --gold:#FFC857;
+    --cream:#FFF6E9;
+    --cream-deep:#FFE9CC;
+    --teal:#3AAFA9;
+    --ink:#4A3F35;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html, body{
+    width:100%;
+    min-height:100%;
+  }
+
+  body{
+    background:#0e1024;
+    font-family:'Karla', sans-serif;
+  }
+
+  /* ===== FRAME (this is the "1 slide") ===== */
+  .frame{
+    position:relative;
+    width:100%;
+    min-height:100svh;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(16px, 4vw, 60px) clamp(12px, 3vw, 40px);
+    background:linear-gradient(180deg,
+      #1B2247 0%,
+      #3B3768 22%,
+      #7A4E6D 46%,
+      #E36F5C 68%,
+      #FF7A59 82%,
+      #FFC857 100%);
+  }
+
+  /* stars */
+  .stars{position:absolute;inset:0;width:100%;height:45%;}
+  .stars span{
+    position:absolute;
+    width:3px;height:3px;
+    background:#fff;
+    border-radius:50%;
+    opacity:.55;
+  }
+
+  /* hills silhouette */
+  .hills{
+    position:absolute;
+    bottom:0;left:0;width:100%;
+    height:260px;
+  }
+
+  /* rail track along the bottom */
+  .track{
+    position:absolute;
+    bottom:70px;left:0;width:100%;
+    height:14px;
+    display:flex;
+    align-items:center;
+  }
+  .rail-line{
+    position:absolute;
+    left:0;right:0;top:6px;
+    height:2px;
+    background:rgba(35,44,85,.55);
+  }
+  .ties{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:space-between;
+    padding:0 2%;
+  }
+  .ties div{
+    width:8px;height:14px;
+    background:rgba(35,44,85,.4);
+    border-radius:1px;
+  }
+
+  .train{
+    position:absolute;
+    bottom:64px;
+    left:-15%;
+    width:clamp(56px, 6vw, 90px);
+    animation:ride 26s linear infinite;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));
+  }
+  @keyframes ride{
+    from{left:-15%;}
+    to{left:115%;}
+  }
+
+  /* soft memory bokeh lights */
+  .bokeh{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:.35;
+  }
+
+  /* ===== TICKET CARD ===== */
+  .ticket{
+    position:relative;
+    transform:rotate(-0.6deg);
+    width:min(900px, 100%);
+    height:min(780px, 88svh);
+    min-height:420px;
+    background:linear-gradient(160deg, var(--cream) 0%, var(--cream-deep) 100%);
+    border-radius:clamp(14px, 2vw, 22px);
+    box-shadow:0 30px 70px rgba(20,10,40,.45);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+
+  .ticket-header{
+    padding:clamp(22px,4vw,38px) clamp(22px,6vw,56px) clamp(14px,2vw,24px);
+    position:relative;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:clamp(10px, 1.4vw, 12px);
+    letter-spacing:3px;
+    color:var(--teal);
+    font-weight:700;
+    text-transform:uppercase;
+    padding-right:90px;
+  }
+
+  .headline{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(24px, 5vw, 44px);
+    color:var(--midnight);
+    margin-top:8px;
+    line-height:1.15;
+    padding-right:clamp(0px, 8vw, 40px);
+  }
+
+  .stamp{
+    position:absolute;
+    top:clamp(14px,3vw,26px);
+    right:clamp(16px,4vw,44px);
+    width:clamp(64px, 10vw, 104px);
+    height:clamp(64px, 10vw, 104px);
+    border:2.5px dashed var(--ember);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    transform:rotate(-11deg);
+    color:var(--ember);
+    font-family:'Space Mono', monospace;
+    font-size:clamp(8px, 1.4vw, 11px);
+    font-weight:700;
+    letter-spacing:1px;
+    line-height:1.5;
+    opacity:.85;
+  }
+
+  .fields{
+    display:flex;
+    flex-wrap:wrap;
+    gap:clamp(14px, 3vw, 28px);
+    margin-top:clamp(16px, 3vw, 26px);
+  }
+  .field{flex:1 1 120px;}
+  .field-label{
+    font-family:'Space Mono', monospace;
+    font-size:10px;
+    letter-spacing:2px;
+    color:var(--dusk);
+    text-transform:uppercase;
+    opacity:.75;
+  }
+  .field-value{
+    font-family:'Karla', sans-serif;
+    font-weight:700;
+    font-size:clamp(13px, 1.8vw, 15px);
+    color:var(--midnight);
+    margin-top:4px;
+  }
+
+  /* perforation divider */
+  .perforation{
+    position:relative;
+    height:0;
+    border-top:2px dashed rgba(74,63,53,.28);
+    margin:26px 0 0;
+  }
+  .perforation::before,
+  .perforation::after{
+    content:"";
+    position:absolute;
+    top:-11px;
+    width:22px;height:22px;
+    background:#0e1024;
+    background:radial-gradient(circle, #0e1024 60%, transparent 62%);
+    border-radius:50%;
+  }
+  .perforation::before{left:-11px;}
+  .perforation::after{right:-11px;}
+
+  /* scrollable narrative body */
+  .ticket-body{
+    flex:1;
+    margin:0 clamp(20px, 5vw, 56px) 0;
+    padding:clamp(16px,3vw,30px) clamp(14px,2vw,26px) clamp(16px,3vw,30px) 0;
+    overflow-y:auto;
+    min-height:0;
+  }
+  .ticket-body::-webkit-scrollbar{width:8px;}
+  .ticket-body::-webkit-scrollbar-track{background:transparent;}
+  .ticket-body::-webkit-scrollbar-thumb{
+    background:var(--teal);
+    border-radius:10px;
+    opacity:.6;
+  }
+
+  .narrative p{
+    font-family:'Karla', sans-serif;
+    font-size:clamp(13.5px, 1.8vw, 16.5px);
+    line-height:1.85;
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+  .narrative p:first-of-type::first-letter{
+    font-family:'Fraunces', serif;
+    font-size:clamp(38px, 6vw, 52px);
+    font-weight:600;
+    color:var(--ember);
+    float:left;
+    line-height:.8;
+    padding-right:10px;
+    padding-top:6px;
+  }
+
+  /* ===== GALLERY / POLAROID KENANGAN ===== */
+  .gallery-label{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--teal);
+    font-weight:700;
+    margin:6px 0 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .gallery-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(74,63,53,.2);
+  }
+  .gallery{
+    display:flex;
+    gap:22px;
+    padding-bottom:10px;
+    flex-wrap:wrap;
+  }
+  .polaroid{
+    background:#fff;
+    padding:10px 10px 34px;
+    border-radius:4px;
+    box-shadow:0 10px 22px rgba(20,10,40,.18);
+    flex:1 1 220px;
+    max-width:290px;
+  }
+  .polaroid:nth-child(1){transform:rotate(-2.5deg);}
+  .polaroid:nth-child(2){transform:rotate(2deg);}
+  .polaroid img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:2px;
+    display:block;
+  }
+  .polaroid-caption{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:13px;
+    color:var(--dusk);
+    text-align:center;
+    margin-top:10px;
+  }
+
+  .ticket-footer{
+    padding:clamp(14px,2vw,20px) clamp(20px,5vw,56px) clamp(20px,3vw,34px);
+  }
+  .footer-track{
+    position:relative;
+    height:2px;
+    border-top:2px dashed rgba(74,63,53,.35);
+    margin-bottom:22px;
+  }
+  .footer-train{
+    position:absolute;
+    top:-11px;
+    left:36%;
+    width:26px;
+    color:var(--teal);
+  }
+
+  .sign-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:space-between;
+    align-items:flex-end;
+  }
+  .sign-note{
+    font-family:'Karla', sans-serif;
+    font-size:14px;
+    color:var(--dusk);
+  }
+  .sign-name{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:22px;
+    color:var(--midnight);
+    margin-top:4px;
+  }
+  .ticket-code{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    color:var(--dusk);
+    opacity:.7;
+    text-align:right;
+    letter-spacing:1px;
+  }
+
+  /* ===== POPUP ===== */
+  .popup-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(14,16,36,.72);
+    backdrop-filter:blur(3px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    transition:opacity .4s ease;
+  }
+  .popup-overlay.hidden{
+    opacity:0;
+    pointer-events:none;
+  }
+
+  .popup-card{
+    width:min(420px, 88vw);
+    background:var(--cream);
+    border-radius:18px;
+    padding:clamp(26px,5vw,38px) clamp(22px,5vw,36px) clamp(22px,4vw,32px);
+    text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+    position:relative;
+  }
+  .popup-icon{
+    width:64px;height:64px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:linear-gradient(150deg, var(--ember), var(--gold));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .popup-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    color:var(--midnight);
+    margin-bottom:10px;
+  }
+  .popup-text{
+    font-family:'Karla', sans-serif;
+    font-size:14.5px;
+    line-height:1.65;
+    color:var(--ink);
+    margin-bottom:26px;
+  }
+  .popup-btn{
+    font-family:'Karla', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--cream);
+    background:linear-gradient(120deg, var(--ember), var(--gold));
+    border:none;
+    padding:13px 34px;
+    border-radius:30px;
+    cursor:pointer;
+    letter-spacing:.3px;
+    box-shadow:0 10px 24px rgba(255,122,89,.4);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .popup-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px rgba(255,122,89,.5);
+  }
+  .popup-btn:focus-visible{
+    outline:3px solid var(--teal);
+    outline-offset:2px;
+  }
+
+  /* ===== MUSIC TOGGLE ===== */
+  .music-toggle{
+    position:absolute;
+    top:clamp(14px,3vw,24px);
+    left:clamp(14px,3vw,24px);
+    width:clamp(38px,6vw,46px);
+    height:clamp(38px,6vw,46px);
+    border-radius:50%;
+    background:rgba(255,246,233,.9);
+    border:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+    z-index:60;
+    transition:transform .15s ease;
+  }
+  .music-toggle:hover{transform:scale(1.06);}
+  .music-toggle .bar{
+    width:3.5px;
+    height:16px;
+    border-radius:2px;
+    background:var(--midnight);
+    animation:bounce 0.9s ease-in-out infinite;
+  }
+  .music-toggle.muted .bar{
+    animation:none;
+    height:4px;
+    background:var(--dusk);
+    opacity:.6;
+  }
+  .music-toggle .bar:nth-child(2){animation-delay:.15s;}
+  .music-toggle .bar:nth-child(3){animation-delay:.3s;}
+  @keyframes bounce{
+    0%,100%{transform:scaleY(0.35);}
+    50%{transform:scaleY(1);}
+  }
+
+  /* ===================================================== */
+  /* ===============  RESPONSIVE BREAKPOINTS  ============ */
+  /* ===================================================== */
+
+  /* Tablet */
+  @media (max-width: 900px){
+    .ticket{
+      height:min(800px, 90svh);
+    }
+    .hills{ height:180px; }
+  }
+
+  /* HP (potrait & landscape kecil) */
+  @media (max-width: 560px){
+    .frame{ padding:14px 10px; }
+
+    .ticket{
+      height:92svh;
+      min-height:520px;
+      transform:none; /* hilangkan rotasi biar rapi di layar sempit */
+      border-radius:16px;
+    }
+
+    .stamp{ display:none; } /* stempel disembunyikan biar judul gak numpuk */
+    .headline{ padding-right:0; }
+    .eyebrow{ padding-right:0; }
+
+    .fields{
+      flex-direction:column;
+      gap:10px;
+      margin-top:14px;
+    }
+    .field{ flex:1 1 auto; }
+
+    .gallery{
+      flex-direction:column;
+      gap:16px;
+    }
+    .polaroid{
+      max-width:100%;
+      transform:none !important;
+    }
+
+    .sign-row{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:6px;
+    }
+    .ticket-code{ text-align:left; }
+
+    .hills{ height:120px; }
+    .train{ width:48px; bottom:56px; }
+  }
+
+  /* Layar sangat pendek (HP landscape / laptop kecil dgn browser bar) */
+  @media (max-height: 620px){
+    .ticket{ height:94svh; }
+    .ticket-header{ padding-top:20px; padding-bottom:12px; }
+    .fields{ margin-top:10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="frame" id="frame">
+
+  <!-- ================= BACKSOUND ================= -->
+  <!-- Taruh file mp3 ini SATU FOLDER dengan file html ini -->
+  <audio id="bgm" loop preload="auto">
+    <source src="Kenangan_Manis.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-toggle" id="musicToggle" title="Mute/unmute musik" aria-label="Mute atau unmute musik">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <!-- decorative sky -->
+  <div class="stars" id="stars"></div>
+
+  <!-- hills silhouette -->
+  <svg class="hills" viewBox="0 0 1600 260" preserveAspectRatio="none">
+    <path d="M0,150 Q200,90 420,140 T860,110 T1300,150 T1600,120 L1600,260 L0,260 Z" fill="#3B2E52" opacity="0.55"/>
+    <path d="M0,190 Q260,140 520,180 T1000,160 T1600,190 L1600,260 L0,260 Z" fill="#2A2148" opacity="0.75"/>
+  </svg>
+
+  <!-- bokeh memory lights -->
+  <div class="bokeh" style="width:120px;height:120px;background:var(--gold);top:70px;left:120px;"></div>
+  <div class="bokeh" style="width:80px;height:80px;background:var(--ember);top:160px;left:1360px;"></div>
+  <div class="bokeh" style="width:60px;height:60px;background:var(--teal);top:40px;left:760px;opacity:.25;"></div>
+
+  <!-- rail track -->
+  <div class="track">
+    <div class="rail-line"></div>
+    <div class="ties" id="ties"></div>
+  </div>
+
+  <!-- moving train -->
+  <svg class="train" viewBox="0 0 100 46" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="14" width="70" height="22" rx="6" fill="#3AAFA9"/>
+    <rect x="18" y="4" width="34" height="16" rx="4" fill="#232C55"/>
+    <rect x="22" y="7" width="9" height="9" rx="1.5" fill="#FFC857"/>
+    <rect x="35" y="7" width="9" height="9" rx="1.5" fill="#FFC857"/>
+    <rect x="80" y="20" width="14" height="12" rx="3" fill="#FF7A59"/>
+    <circle cx="24" cy="38" r="7" fill="#232C55"/>
+    <circle cx="60" cy="38" r="7" fill="#232C55"/>
+    <circle cx="24" cy="38" r="2.6" fill="#FFC857"/>
+    <circle cx="60" cy="38" r="2.6" fill="#FFC857"/>
+  </svg>
+
+  <!-- ================= TICKET / SLIDE CONTENT ================= -->
+  <div class="ticket">
+    <div class="ticket-header">
+      <div class="stamp">SELAMAT<br>JALAN<br>✦</div>
+      <div class="eyebrow">Boarding Pass · Gerbong Kenangan</div>
+      <div class="headline">Sampai Jumpa<br>di Stasiun Berikutnya</div>
+
+      <div class="fields">
+        <div class="field">
+          <div class="field-label">Dari</div>
+          <div class="field-value">Stasiun Kebersamaan</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Tujuan</div>
+          <div class="field-value">Stasiun Sukses Selanjutnya</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Kelas</div>
+          <div class="field-value">Kenangan Kelas Satu</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="perforation"></div>
+
+    <div class="ticket-body">
+      <div class="narrative">
+        <p>Dengan rasa syukur dan haru, saya ingin mengucapkan terima kasih yang sebesar-besarnya kepada seluruh manajemen dan rekan-rekan tercinta atas bimbingan, dukungan, dan kerja sama yang luar biasa selama ini. Menjadi bagian dari keluarga besar perusahaan ini adalah kenangan yang sangat berharga, sekaligus salah satu pencapaian dan cita-cita yang paling saya syukuri dalam perjalanan karier saya.</p>
+
+        <p>Karier ini ibarat perjalanan kereta api yang panjang dan penuh cerita. Saya sangat bersyukur telah berbagi gerbong, tawa, dan perjuangan bersama, melintasi rute yang indah di stasiun ini. Setiap obrolan ringan, setiap kerja sama, dan setiap momen kecil yang kita lalui akan selalu tersimpan rapi sebagai kenangan terindah yang saya bawa ke mana pun saya pergi. Kini saatnya saya turun di stasiun berikutnya, namun jejak dan pelajaran berharga dari gerbong ini tidak akan pernah pudar. Ingatlah, meski lintasan rel mungkin bercabang dan kita berhenti di stasiun yang berbeda, tujuan kita tetap satu — semoga suatu hari nanti kita bisa berpapasan kembali di stasiun kesuksesan yang lain.</p>
+
+        <p>Mohon maaf yang sebesar-besarnya atas segala kesalahan dan kekhilafan saya, baik yang disengaja maupun tidak. Terima kasih telah menjadi bagian dari cerita ini dan mewarnai perjalanan saya dengan begitu banyak kenangan hangat. Semoga kekeluargaan yang telah terjalin tetap terjaga meski jarak memisahkan, dan semoga kita dapat bertemu kembali di waktu dan kesempatan yang lebih baik. Sukses selalu untuk kita semua — sampai jumpa di stasiun berikutnya!</p>
+      </div>
+
+      <div class="gallery-label">Foto Kenangan</div>
+      <div class="gallery">
+        <div class="polaroid">
+          <img src="1.jpeg" alt="Kenangan bersama rekan kerja saat makan siang bersama">
+          <div class="polaroid-caption">Makan siang bareng, obrolan hangat</div>
+        </div>
+        <div class="polaroid">
+          <img src="2.jpeg" alt="Kenangan bersama rekan kerja di taman kantor">
+          <div class="polaroid-caption">Sesi foto bersama di taman kantor</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-footer">
+      <div class="footer-track">
+        <svg class="footer-train" viewBox="0 0 100 46" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="14" width="70" height="22" rx="6" fill="#3AAFA9"/>
+          <rect x="18" y="4" width="34" height="16" rx="4" fill="#232C55"/>
+          <circle cx="24" cy="38" r="7" fill="#232C55"/>
+          <circle cx="60" cy="38" r="7" fill="#232C55"/>
+        </svg>
+      </div>
+      <div class="sign-row">
+        <div>
+          <div class="sign-note">Dengan hangat dan penuh terima kasih,</div>
+          <div class="sign-name">— Muhammad Zaky Adz Dziqro Ramdhani —</div>
+        </div>
+        <div class="ticket-code">NO. TIKET · 07A<br>GERBONG SELAMANYA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= POPUP PEMBERITAHUAN ================= -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-card">
+      <div class="popup-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 8v2l10 5 10-5V8L12 2z" fill="#FFF6E9"/>
+          <path d="M2 12v6l10 5 10-5v-6l-10 5-10-5z" fill="#FFF6E9" opacity="0.85"/>
+        </svg>
+      </div>
+      <div class="popup-title">Pemberitahuan</div>
+      <div class="popup-text">
+        Sebuah pesan perpisahan yang ditulis dengan sepenuh hati sedang menunggu Anda.<br>
+        Yuk, dibaca sampai stasiun terakhir ya 💛
+      </div>
+      <button class="popup-btn" id="okBtn">OK, Buka Pesan</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // scatter stars
+  const starsContainer = document.getElementById('stars');
+  for(let i=0;i<40;i++){
+    const s = document.createElement('span');
+    s.style.top = Math.random()*100 + '%';
+    s.style.left = Math.random()*100 + '%';
+    s.style.opacity = (Math.random()*0.5+0.2).toFixed(2);
+    starsContainer.appendChild(s);
+  }
+
+  // rail ties
+  const ties = document.getElementById('ties');
+  for(let i=0;i<40;i++){
+    const t = document.createElement('div');
+    ties.appendChild(t);
+  }
+
+  // popup close + mulai musik (butuh gesture klik user karena aturan autoplay browser)
+  const bgm = document.getElementById('bgm');
+  const musicToggle = document.getElementById('musicToggle');
+
+  document.getElementById('okBtn').addEventListener('click', function(){
+    document.getElementById('popupOverlay').classList.add('hidden');
+    bgm.volume = 0.6;
+    bgm.play().catch(function(err){
+      console.log('Autoplay diblokir browser, klik tombol musik untuk memutar manual:', err);
+      musicToggle.classList.add('muted');
+    });
+  });
+
+  // toggle mute/unmute manual
+  musicToggle.addEventListener('click', function(){
+    if(bgm.paused){
+      bgm.play().catch(function(err){ console.log('Gagal play:', err); });
+      musicToggle.classList.remove('muted');
+    } else {
+      bgm.pause();
+      musicToggle.classList.add('muted');
+    }
+  });
+</script>
+
+</body>
+</html>
